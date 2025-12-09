@@ -1,4 +1,6 @@
  using Microsoft.AspNetCore.Mvc;
+ using Microsoft.AspNetCore.Http;
+ using System;
  using Data;
  using Data.Models;
  using System.Threading.Tasks;
@@ -9,6 +11,7 @@ namespace Controllers
 
     [ApiController]
     [Route("api/[controller]")]
+    [Produces("application/json")]
     public class AuthenticationController : ControllerBase
     {
         private readonly AppDbContext _context;
@@ -18,7 +21,12 @@ namespace Controllers
             _context = context;
         }
 
+        /// <summary>
+        /// Register (add) a new user (registration)
+        /// </summary>
         [HttpPost("register")]
+        [Consumes("application/json")]
+        [ProducesResponseType(typeof(Data.Models.Registeration), StatusCodes.Status200OK)]
         public async Task<IActionResult> Register([FromBody] Registeration registeration)
         {
             registeration.Id = Guid.NewGuid();
@@ -31,7 +39,13 @@ namespace Controllers
             return Ok(registeration);
         }
 
+        /// <summary>
+        /// Authenticate a user by username/password
+        /// </summary>
         [HttpPost("login")]
+        [Consumes("application/json")]
+        [ProducesResponseType(typeof(Data.Models.User), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public IActionResult Login([FromBody] User loginRequest)
         {
             var user = _context.Users

@@ -16,8 +16,8 @@ namespace Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-            // Configure naming to snake_case for Postgres compatibility
-            modelBuilder.UseSnakeCaseNamingConvention();
+            // Additional model configuration can go here (indexes, constraints, etc.)
+            // Note: UseSnakeCaseNamingConvention is applied in DbContext options in Program.cs
         }
     }
 }

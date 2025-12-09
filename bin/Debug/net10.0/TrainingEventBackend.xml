@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TrainingEventBackend</name>
+    </assembly>
+    <members>
+        <member name="M:Controllers.AuthenticationController.Register(Data.Models.Registeration)">
+            <summary>
+            Register (add) a new user (registration)
+            </summary>
+        </member>
+        <member name="M:Controllers.AuthenticationController.Login(Data.Models.User)">
+            <summary>
+            Authenticate a user by username/password
+            </summary>
+        </member>
+        <member name="M:Controllers.EventController.GetEventById(System.Guid)">
+            <summary>
+            Get an event by id
+            </summary>
+        </member>
+        <member name="M:Controllers.EventController.GetEvents(System.Int32,System.Int32)">
+            <summary>
+            Get a paginated list of events
+            </summary>
+        </member>
+        <member name="M:Controllers.EventController.CreateEvent(Dtos.EventCreateDto)">
+            <summary>
+            Create a new event
+            </summary>
+        </member>
+        <member name="M:Controllers.EventController.UpdateEvent(System.Guid,Dtos.EventUpdateDto)">
+            <summary>
+            Update an existing event
+            </summary>
+        </member>
+        <member name="M:Controllers.EventController.DeleteEvent(System.Guid)">
+            <summary>
+            Delete an event
+            </summary>
+        </member>
+        <member name="M:Controllers.RegisterController.Register(Data.Models.Registeration)">
+            <summary>
+            Register a new attendee
+            </summary>
+        </member>
+        <member name="M:Controllers.RegisterController.CheckStatus(System.String)">
+            <summary>
+            Check the registration status by email
+            </summary>
+        </member>
+        <member name="T:TrainingEventBackend.Migrations.InitialCreate">
+            <inheritdoc />
+        </member>
+        <member name="M:TrainingEventBackend.Migrations.InitialCreate.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:TrainingEventBackend.Migrations.InitialCreate.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:TrainingEventBackend.Migrations.InitialCreate.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type)">
+            <summary>
+            Generates a documentation comment ID for a type.
+            Example: T:Namespace.Outer+Inner`1 becomes T:Namespace.Outer.Inner`1
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.PropertyInfo)">
+            <summary>
+            Generates a documentation comment ID for a property.
+            Example: P:Namespace.ContainingType.PropertyName or for an indexer P:Namespace.ContainingType.Item(System.Int32)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Type,System.String)">
+            <summary>
+            Generates a documentation comment ID for a property given its container type and property name.
+            Example: P:Namespace.ContainingType.PropertyName
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.CreateDocumentationId(System.Reflection.MethodInfo)">
+            <summary>
+            Generates a documentation comment ID for a method (or constructor).
+            For example:
+              M:Namespace.ContainingType.MethodName(ParamType1,ParamType2)~ReturnType
+              M:Namespace.ContainingType.#ctor(ParamType)
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.GetTypeDocId(System.Type,System.Boolean,System.Boolean)">
+            <summary>
+            Generates a documentation ID string for a type.
+            This method handles nested types (replacing '+' with '.'),
+            generic types, arrays, pointers, by-ref types, and generic parameters.
+            The <paramref name="includeGenericArguments"/> flag controls whether
+            constructed generic type arguments are emitted, while <paramref name="omitGenericArity"/>
+            controls whether the generic arity marker (e.g. "`1") is appended.
+            </summary>
+        </member>
+        <member name="M:Microsoft.AspNetCore.OpenApi.Generated.DocumentationCommentIdHelper.NormalizeDocId(System.String)">
+            <summary>
+            Normalizes a documentation comment ID to match the compiler-style format.
+            Strips the return type suffix for ordinary methods but retains it for conversion operators.
+            </summary>
+            <param name="docId">The documentation comment ID to normalize.</param>
+            <returns>The normalized documentation comment ID.</returns>
+        </member>
+    </members>
+</doc>

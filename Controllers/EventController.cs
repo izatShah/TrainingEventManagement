@@ -1,5 +1,6 @@
 
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Http;
 using Data;
 using Data.Models;
 using System;
@@ -14,6 +15,7 @@ namespace Controllers {
     [ApiController]
     [Route("api/[controller]")]
     [Authorize]
+    [Produces("application/json")]
     public class EventController : ControllerBase
     {
         private readonly AppDbContext _context;
@@ -23,7 +25,12 @@ namespace Controllers {
             _context = context;
         }
 
+        /// <summary>
+        /// Get an event by id
+        /// </summary>
         [HttpGet("{id}")]
+        [ProducesResponseType(typeof(Data.Models.Event), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         [AllowAnonymous]
         public async Task<IActionResult> GetEventById(Guid id)
         {
@@ -35,7 +42,11 @@ namespace Controllers {
             return Ok(evnt);
         }
 
+        /// <summary>
+        /// Get a paginated list of events
+        /// </summary>
         [HttpGet]
+        [ProducesResponseType(typeof(Dtos.PagedResponse<Data.Models.Event>), StatusCodes.Status200OK)]
         [AllowAnonymous]
         public async Task<IActionResult> GetEvents([FromQuery] int page = 1, [FromQuery] int pageSize = 20)
         {
@@ -46,10 +57,24 @@ namespace Controllers {
             var total = await query.CountAsync();
             var items = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
 
-            return Ok(new { total, page, pageSize, items });
+            var response = new Dtos.PagedResponse<Data.Models.Event>
+            {
+                Total = total,
+                Page = page,
+                PageSize = pageSize,
+                Items = items
+            };
+
+            return Ok(response);
         }
 
+        /// <summary>
+        /// Create a new event
+        /// </summary>
         [HttpPost]
+        [Consumes("application/json")]
+        [ProducesResponseType(typeof(Data.Models.Event), StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> CreateEvent([FromBody] EventCreateDto newEventDto)
         {
             if (!ModelState.IsValid)
@@ -72,7 +97,14 @@ namespace Controllers {
             return CreatedAtAction(nameof(GetEventById), new { id = newEvent.Id }, newEvent);
         }
 
+        /// <summary>
+        /// Update an existing event
+        /// </summary>
         [HttpPut("{id}")]
+        [Consumes("application/json")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> UpdateEvent(Guid id, [FromBody] EventUpdateDto updatedEventDto)
         {
             if (!ModelState.IsValid)
@@ -115,7 +147,12 @@ namespace Controllers {
             return NoContent();
         }
 
+        /// <summary>
+        /// Delete an event
+        /// </summary>
         [HttpDelete("{id}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteEvent(Guid id)
         {
             var ev = await _context.Events.FindAsync(id);
