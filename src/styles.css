@@ -1,0 +1,79 @@
+/* Global styles for Training Event Management */
+:root{
+  --primary:#0ea5e9;
+  --primary-dark:#0369a1;
+  --accent:#7c3aed;
+  --bg-overlay:rgba(255,255,255,0.85);
+  --muted:#6b7280;
+  --card-bg: rgba(255,255,255,0.85);
+}
+
+*{box-sizing:border-box}
+html,body,#app{height:100%;margin:0;padding:0;font-family:Inter, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+
+body{
+  background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1400&q=60');
+  background-size:cover; background-position:center; background-attachment:fixed;
+  color:#0f172a;
+}
+
+/* Overlay to make text readable */
+.app-overlay{
+  min-height:100%; background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+}
+
+.container{max-width:1000px;margin:0 auto;padding:20px}
+
+header{
+  display:flex;align-items:center;justify-content:space-between;padding:16px 18px;background:transparent;
+}
+
+header h1{font-weight:700;margin:0;color:#07103b}
+nav a{color:var(--primary);margin-left:12px;text-decoration:none;padding:6px 10px;border-radius:8px}
+nav a.router-link-exact-active{background:var(--primary);color:white}
+
+/* Card */
+.card{
+  background:var(--card-bg);
+  padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(4, 6, 12, 0.08);
+  margin-bottom:12px;border:1px solid rgba(15,23,42,0.04);
+}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:8px 14px;border:0;cursor:pointer;font-weight:600}
+.btn-primary{background:linear-gradient(90deg,var(--primary),var(--accent));color:white;box-shadow:0 6px 18px rgba(10, 35, 85, 0.08);transition:transform .15s ease}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:white;border:1px solid rgba(0,0,0,0.06);color:var(--primary)}
+.btn-danger{background:#ef4444;color:white}
+
+/* Form controls */
+input[type="text"],input[type="email"],input[type="date"],input[type="number"],input[type="password"],textarea,select{
+  width:100%;padding:8px;border-radius:8px;border:1px solid rgba(15,23,42,0.06);margin-top:6px;margin-bottom:8px;outline:none
+}
+
+label{font-size:0.9rem;color:var(--muted)}
+
+/* Utilities */
+.row{display:flex;gap:12px}
+.col{flex:1}
+.small{font-size:0.9rem;color:var(--muted)}
+
+/* Status badges */
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:600;color:white}
+.badge-success{background:#16a34a}
+.badge-reject{background:#ef4444}
+.badge-pending{background:#f59e0b}
+
+/* Footer for spacing */
+footer{padding:24px;text-align:center;color:var(--muted)}
+
+/* Admin panel tabs */
+.admin-tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{padding:8px 10px;border-radius:10px;background:transparent;border:1px solid rgba(0,0,0,0.06);cursor:pointer}
+.tab.active{background:var(--primary);color:white}
+
+/* small responsive */
+@media (max-width:640px){
+  .row{flex-direction:column}
+  header{flex-direction:column;align-items:flex-start;padding:12px}
+}
